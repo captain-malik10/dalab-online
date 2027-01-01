@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { useVendorAuth } from '../../hooks/useVendorAuth';
 import AuthMessage from '../../components/AuthMessage';
+import SellerIllustration from '../../components/SellerIllustration';
 import { apiClient } from '~/api';
 import { motion, AnimatePresence } from 'framer-motion';
 import { UploadCloud, X } from 'lucide-react';
@@ -158,11 +159,7 @@ export default function StoreAuthPage() {
     <div className="flex items-center justify-center min-h-screen bg-gray-100">
       <div className="flex w-3/5 bg-white rounded shadow-lg" style={{ height: '80vh' }}>
         <div className="w-1/3">
-          <img
-            src="https://i.pinimg.com/1200x/0e/1b/b4/0e1bb4ef2bc1780e486733ff5b8a4993.jpg"
-            alt="Auth background"
-            className="object-cover w-full h-full rounded-l"
-          />
+          <SellerIllustration className="w-full h-full rounded-l" />
         </div>
         <div className="flex flex-col w-2/3 p-8 relative overflow-hidden">
           <div>

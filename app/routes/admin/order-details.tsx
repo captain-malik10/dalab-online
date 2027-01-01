@@ -3,6 +3,8 @@ import { useParams, Link } from 'react-router';
 import { useAdminOrders } from '~/hooks/useAdminOrders';
 import { useDateFormatter } from '~/hooks/useDateFormatter';
 import InfoSection from '~/components/InfoSection';
+import Badge from '~/components/Badge';
+import { statusState } from '~/utils/statusColor';
 
 export default function AdminOrderDetailsPage() {
   const { orderId } = useParams<{ orderId: string }>();
@@ -31,8 +33,21 @@ export default function AdminOrderDetailsPage() {
 
   const orderInfoData = [
     { label: 'Total', value: `$${currentOrder.order.total}` },
-    { label: 'Status', value: currentOrder.order.status },
-    { label: 'Payment Status', value: currentOrder.order.payment_status },
+    {
+      label: 'Status',
+      value: (
+        <Badge state={statusState(currentOrder.order.status)} text={currentOrder.order.status} />
+      ),
+    },
+    {
+      label: 'Payment Status',
+      value: (
+        <Badge
+          state={statusState(currentOrder.order.payment_status)}
+          text={currentOrder.order.payment_status}
+        />
+      ),
+    },
     { label: 'Shipping Address', value: currentOrder.order.shipping_address },
     { label: 'Created At', value: createdAt },
     { label: 'Last Updated', value: updatedAt },
@@ -58,7 +73,15 @@ export default function AdminOrderDetailsPage() {
           label: 'Location',
           value: `${currentOrder.store.city}, ${currentOrder.store.country}`,
         },
-        { label: 'Status', value: currentOrder.store.status },
+        {
+          label: 'Status',
+          value: (
+            <Badge
+              state={statusState(currentOrder.store.status)}
+              text={currentOrder.store.status}
+            />
+          ),
+        },
       ]
     : [];
 
@@ -68,7 +91,15 @@ export default function AdminOrderDetailsPage() {
           label: 'Tracking Number',
           value: currentOrder.delivery.tracking_number,
         },
-        { label: 'Status', value: currentOrder.delivery.status },
+        {
+          label: 'Status',
+          value: (
+            <Badge
+              state={statusState(currentOrder.delivery.status)}
+              text={currentOrder.delivery.status}
+            />
+          ),
+        },
         {
           label: 'Delivery Address',
           value: currentOrder.delivery.delivery_address,

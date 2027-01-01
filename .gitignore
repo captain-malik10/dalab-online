@@ -7,3 +7,8 @@ server/.env
 *.log
 .env.*
 !.env.example
+
+# Demo video output (large files)
+videos/
+scripts/video/out/
+scripts/video/voice/

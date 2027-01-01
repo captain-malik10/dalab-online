@@ -15,9 +15,9 @@ const Badge: React.FC<BadgeProps> = ({ state, text }) => {
       text: 'text-blue-700',
     },
     warning: {
-      bg: 'bg-yellow-100',
-      dot: 'bg-yellow-500',
-      text: 'text-yellow-700',
+      bg: 'bg-amber-100',
+      dot: 'bg-amber-500',
+      text: 'text-amber-700',
     },
     danger: {
       bg: 'bg-red-100',

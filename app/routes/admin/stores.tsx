@@ -8,6 +8,7 @@ import Table from '~/components/Table';
 import { useDateFormatter } from '~/hooks/useDateFormatter';
 import type { Vendor, VendorDetails } from '~/types';
 import Badge from '~/components/Badge';
+import { statusState } from '~/utils/statusColor';
 
 // Create a dedicated component for the date cell to correctly use the hook
 const DateCell = ({ value }: { value: string }) => {
@@ -78,15 +79,7 @@ export default function AdminStoresPage() {
     {
       header: 'Status',
       accessor: 'status',
-      Cell: ({ value }: { value: string }) => {
-        const state =
-          value === 'approved' || value === 'active'
-            ? 'success'
-            : value === 'pending'
-              ? 'warning'
-              : 'danger';
-        return <Badge state={state} text={value} />;
-      },
+      Cell: ({ value }: { value: string }) => <Badge state={statusState(value)} text={value} />,
     },
     {
       header: 'Total Income',

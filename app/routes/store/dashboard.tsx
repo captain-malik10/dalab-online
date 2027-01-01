@@ -68,7 +68,7 @@ export default function StoreDashboardPage() {
         <DashboardCard
           icon={<Package />}
           title="Total Products Sold"
-          value={dashboardData?.totalProducts ?? 0}
+          value={dashboardData?.totalProductsSold ?? 0}
         />
       </div>
 

@@ -7,6 +7,7 @@ import InputModal from '~/components/InputModal';
 import ConfirmationModal from '~/components/ConfirmationModal';
 import AdminDeliveryActionsPopover from '~/components/AdminDeliveryActionsPopover';
 import Badge from '~/components/Badge';
+import { statusState } from '~/utils/statusColor';
 
 export default function DeliveriesPage() {
   const { deliveries, loading, error, fetchDeliveries, updateTrackingNumber, unassignDelivery } =
@@ -83,17 +84,7 @@ export default function DeliveriesPage() {
     {
       header: 'Status',
       accessor: 'status',
-      Cell: ({ value }: { value: string }) => {
-        const state =
-          value === 'delivered'
-            ? 'success'
-            : value === 'shipped'
-              ? 'warning'
-              : value === 'pending'
-                ? 'warning'
-                : 'danger';
-        return <Badge state={state} text={value} />;
-      },
+      Cell: ({ value }: { value: string }) => <Badge state={statusState(value)} text={value} />,
     },
     { header: 'Customer Name', accessor: 'customer_name' },
     { header: 'Delivery Address', accessor: 'delivery_address' },

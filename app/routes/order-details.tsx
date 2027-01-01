@@ -14,6 +14,7 @@ import {
   XCircle,
 } from 'lucide-react';
 import Badge from '~/components/Badge';
+import { statusState } from '~/utils/statusColor';
 
 // Helper component for skeleton loading
 const OrderDetailsSkeleton: React.FC = () => (
@@ -67,37 +68,6 @@ export default function OrderDetailsPage() {
       navigate('/login');
     }
   }, [user, userLoading, orderDetailsLoading, navigate]);
-
-  type BadgeState = 'info' | 'warning' | 'danger' | 'success';
-
-  const getBadgeStateForOrderStatus = (
-    status:
-      | 'pending'
-      | 'completed'
-      | 'cancelled'
-      | 'approved'
-      | 'denied'
-      | 'shipped'
-      | 'processing'
-      | 'delivered',
-  ): BadgeState => {
-    switch (status) {
-      case 'completed':
-      case 'delivered':
-        return 'success';
-      case 'pending':
-      case 'processing':
-      case 'approved':
-        return 'warning';
-      case 'shipped':
-        return 'info';
-      case 'denied':
-      case 'cancelled':
-        return 'danger';
-      default:
-        return 'info'; // Fallback
-    }
-  };
 
   const baseBreadcrumbs = {
     Home: '/',
@@ -188,7 +158,7 @@ export default function OrderDetailsPage() {
                 <ShoppingCart className="mr-2 text-gray-500" size={18} />
                 Status:{' '}
                 <Badge
-                  state={getBadgeStateForOrderStatus(order.status)}
+                  state={statusState(order.status)}
                   text={order.status.charAt(0).toUpperCase() + order.status.slice(1)}
                 />
               </p>

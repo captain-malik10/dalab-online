@@ -8,6 +8,7 @@ import InputModal from '~/components/InputModal';
 import AdminOrderApprovalModal from '~/components/AdminOrderApprovalModal';
 import { useDateFormatter } from '~/hooks/useDateFormatter';
 import Badge from '~/components/Badge';
+import { statusState } from '~/utils/statusColor';
 
 export default function AdminOrdersPage() {
   const { orders, loading, error, fetchOrders, approveOrder, denyOrder, assignDelivery } =
@@ -123,17 +124,7 @@ export default function AdminOrdersPage() {
     {
       header: 'Status',
       accessor: 'status',
-      Cell: ({ value }: { value: string }) => {
-        const state =
-          value === 'delivered' || value === 'completed'
-            ? 'success'
-            : value === 'shipped'
-              ? 'info'
-              : value === 'processing' || value === 'pending'
-                ? 'warning'
-                : 'danger';
-        return <Badge state={state} text={value} />;
-      },
+      Cell: ({ value }: { value: string }) => <Badge state={statusState(value)} text={value} />,
     },
     {
       header: 'Payment Status',

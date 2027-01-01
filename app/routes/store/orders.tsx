@@ -4,6 +4,7 @@ import { useVendorOrders } from '~/hooks/useVendorOrders';
 import type { Order } from '~/types';
 import DateFormatter from '~/components/DateFormatter';
 import Badge from '~/components/Badge';
+import { statusState } from '~/utils/statusColor';
 
 export default function OrdersPage() {
   const { orders, loading, error } = useVendorOrders();
@@ -26,15 +27,7 @@ export default function OrdersPage() {
       accessor: 'status' as keyof Order,
       Cell: ({ row }: { row: Order }) => {
         const status = row.status || 'pending';
-        const state =
-          status === 'completed' || status === 'approved'
-            ? 'success'
-            : status === 'processing'
-              ? 'info'
-              : status === 'pending' || status === 'shipped'
-                ? 'warning'
-                : 'danger';
-        return <Badge state={state} text={status} />;
+        return <Badge state={statusState(status)} text={status} />;
       },
     },
     {

@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router';
 import Badge from '~/components/Badge';
+import { statusState } from '~/utils/statusColor';
 
 interface Order {
   id: number;
@@ -72,17 +73,7 @@ const OrderCard: React.FC<OrderCardProps> = ({
       icon: <ShoppingCart className="text-gray-500" size={16} />,
       value: (
         <Badge
-          state={
-            order.status === 'completed' || order.status === 'delivered'
-              ? 'success'
-              : order.status === 'pending' ||
-                  order.status === 'processing' ||
-                  order.status === 'approved'
-                ? 'warning'
-                : order.status === 'shipped'
-                  ? 'info'
-                  : 'danger'
-          }
+          state={statusState(order.status)}
           text={order.status.charAt(0).toUpperCase() + order.status.slice(1)}
         />
       ),

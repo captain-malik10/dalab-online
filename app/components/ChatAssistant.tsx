@@ -29,6 +29,10 @@ interface ChatMessage {
   products?: ChatProduct[];
 }
 
+// The model marks products as [#id]. The server needs the markers, customers should not see them.
+const hideProductIds = (text: string) =>
+  text.replace(/[ \t]*(?:\(\[#\d+\]\)|\[#\d+(?:\s*,\s*#?\d+)*\])/g, '');
+
 const MAX_CHARS = 500;
 const STORAGE_KEY = 'dalabChat';
 const WELCOME: ChatMessage = {
@@ -260,7 +264,7 @@ export default function ChatAssistant() {
                       : 'rounded-bl-md border border-[var(--color-border)] bg-white text-[var(--color-dark)]'
                   }`}
                 >
-                  {message.content}
+                  {message.role === 'assistant' ? hideProductIds(message.content) : message.content}
                 </div>
                 {message.products && message.products.length > 0 && (
                   <div className="w-full space-y-2">

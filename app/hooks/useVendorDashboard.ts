@@ -2,6 +2,7 @@ import useVendorApi from './useVendorApi';
 
 interface DashboardData {
   totalProducts: number;
+  totalProductsSold: number;
   pendingOrders: number;
   totalRevenue: string; // Changed to string based on user's example data
   commission: number;

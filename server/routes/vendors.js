@@ -561,17 +561,20 @@ router.get('/dashboard', requireVendor, async (req, res) => {
     );
     const totalRevenue = parseFloat(payoutResult[0].totalRevenue) || 0;
 
-    // Total products sold by this vendor
+    // Units sold by this vendor: only orders that were approved ('processing' in the
+    // database), shipped or delivered ('completed') count, not pending or cancelled ones
     const [totalProductsSoldResult] = await db.query(
       `
       SELECT SUM(oi.quantity) as totalProductsSold
       FROM Order_Items oi
+      JOIN Orders o ON oi.order_id = o.id
       JOIN Products p ON oi.product_id = p.id
       WHERE p.vendor_id = ?
+        AND o.status IN ('approved', 'processing', 'shipped', 'delivered', 'completed')
     `,
       [vendorId],
     );
-    const totalProductsSold = totalProductsSoldResult[0].totalProductsSold || 0;
+    const totalProductsSold = Number(totalProductsSoldResult[0].totalProductsSold) || 0;
 
     // Revenue by day for the last 30 days (from payouts)
     const [revenueByDayResult] = await db.query(
